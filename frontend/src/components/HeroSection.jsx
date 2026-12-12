@@ -141,7 +141,7 @@ export default function HeroSection({ isAdmin, onCreateEvent, onExplore }) {
                     alt={item.title}
                     className="h-full w-full object-cover"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0c0618]/90 via-[#0c0618]/20 to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-[#0c0618]/90 via-[#0c0618]/20 to-transparent" />
                   <div className="absolute bottom-3 left-4 right-4 flex items-end justify-between gap-2">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-widest text-[#ec4899]">

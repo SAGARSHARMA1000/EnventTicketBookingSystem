@@ -6,12 +6,13 @@ import {
   BookmarkCheck,
   ShieldCheck,
   LogOut,
-  LogIn,
-  UserPlus,
   Menu,
   X,
 } from 'lucide-react';
 import { toast } from 'react-toastify';
+import adminIcon from '../../assets/adminIcon.png';
+import loginIcon from '../../assets/loginIcon.png';
+import logo from '../../assets/logo.png';
 
 export default function Navbar({ user, isAdmin, onLogout }) {
   const location = useLocation();
@@ -47,18 +48,18 @@ export default function Navbar({ user, isAdmin, onLogout }) {
   return (
     <header className="sticky top-0 z-40 border-b border-fuchsia-500/15 bg-[#0c0618]/85 backdrop-blur-xl">
       <div className="nav-container mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        {/* Geometric Brand */}
+        {/* Brand */}
         <Link
           to="/"
           className="flex items-center gap-2.5 text-base font-extrabold uppercase tracking-[0.22em] text-white transition hover:opacity-90"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-[#d91b8f] to-purple-600 shadow-lg shadow-[#d91b8f]/35">
-            <svg viewBox="0 0 24 24" className="h-4 w-4 fill-white">
-              <path d="M12 3L3 20h18L12 3zm0 4.8L17.4 18H6.6L12 7.8z" />
-            </svg>
-          </span>
+          <img
+            src={logo}
+            alt="EventLy Logo"
+            className="h-9 w-9 rounded-lg object-contain drop-shadow-[0_0_12px_rgba(217,27,143,0.45)]"
+          />
           <span>
-            Event<span className="text-[#ec4899]">Pass</span>
+            Event<span className="text-[#ec4899]">Ly</span>
           </span>
         </Link>
 
@@ -111,14 +112,14 @@ export default function Navbar({ user, isAdmin, onLogout }) {
                     : 'border-slate-700/80 bg-[#150c28] text-slate-200 hover:border-[#d91b8f]/60 hover:text-white'
                 }`}
               >
-                <LogIn className="h-3.5 w-3.5" />
+                <img src={loginIcon} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
                 Login
               </Link>
               <Link
                 to="/register"
                 className="flex items-center gap-1.5 rounded-full bg-[#d91b8f] px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-[#d91b8f]/30 transition hover:bg-[#ec4899]"
               >
-                <UserPlus className="h-3.5 w-3.5" />
+                <img src={adminIcon} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
                 Sign Up
               </Link>
             </>
@@ -185,7 +186,7 @@ export default function Navbar({ user, isAdmin, onLogout }) {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-[#150c28] py-2.5 text-xs font-bold uppercase tracking-wider text-slate-200"
                 >
-                  <LogIn className="h-4 w-4" />
+                  <img src={loginIcon} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
                   Login
                 </Link>
                 <Link
@@ -193,7 +194,7 @@ export default function Navbar({ user, isAdmin, onLogout }) {
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center gap-1.5 rounded-xl bg-[#d91b8f] py-2.5 text-xs font-extrabold uppercase tracking-wider text-white"
                 >
-                  <UserPlus className="h-4 w-4" />
+                  <img src={adminIcon} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
                   Sign Up
                 </Link>
               </div>

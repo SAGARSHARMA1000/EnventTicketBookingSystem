@@ -5,7 +5,6 @@ import {
   BookmarkCheck,
   Calendar,
   Ticket,
-  DollarSign,
   SlidersHorizontal,
   XCircle,
   Loader2,
@@ -14,6 +13,10 @@ import {
   CheckCircle2,
   Ban,
 } from 'lucide-react';
+import calenderIcon from '../../assets/calenderIcon.png';
+import myBookingsIcon from '../../assets/myBookingsIcon.png';
+import ticketIcon from '../../assets/ticketIcon.png';
+import rupeeSignIcon from '../../assets/rupee-signIcon.png';
 import { eventsApi, bookingsApi } from '../api/client';
 import { formatCurrency, formatDateTime, getCategoryMedia } from '../utils/eventMedia';
 import DashboardShell from '../components/DashboardShell';
@@ -128,25 +131,25 @@ export default function UserDashboard({ user, onLogout }) {
     {
       label: 'Upcoming Events',
       value: events.length,
-      icon: Calendar,
+      iconSrc: calenderIcon,
       badgeColor: 'bg-purple-500/20 text-purple-300',
     },
     {
       label: 'My Bookings',
       value: bookings.length,
-      icon: BookmarkCheck,
+      iconSrc: myBookingsIcon,
       badgeColor: 'bg-[#d91b8f]/20 text-pink-300',
     },
     {
       label: 'Confirmed Tickets',
       value: totalTickets,
-      icon: Ticket,
+      iconSrc: ticketIcon,
       badgeColor: 'bg-emerald-500/20 text-emerald-300',
     },
     {
       label: 'Total Spent',
       value: formatCurrency(totalSpent),
-      icon: DollarSign,
+      iconSrc: rupeeSignIcon,
       badgeColor: 'bg-sky-500/20 text-sky-300',
     },
   ];
@@ -290,11 +293,11 @@ export default function UserDashboard({ user, onLogout }) {
             </div>
 
             {loading ? (
-              <div className="flex min-h-[200px] items-center justify-center">
+              <div className="flex min-h-50 items-center justify-center">
                 <Loader2 className="h-8 w-8 animate-spin text-[#ec4899]" />
               </div>
             ) : events.length === 0 ? (
-              <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-dashed border-fuchsia-500/25 bg-[#150c28]/50 p-8 text-center">
+              <div className="flex min-h-55 flex-col items-center justify-center rounded-2xl border border-dashed border-fuchsia-500/25 bg-[#150c28]/50 p-8 text-center">
                 <CalendarX2 className="h-11 w-11 text-slate-500" />
                 <p className="mt-3 text-base font-bold text-slate-300">No upcoming events found</p>
                 <p className="mt-1 text-xs text-slate-500">
@@ -350,11 +353,11 @@ export default function UserDashboard({ user, onLogout }) {
           </div>
 
           {loading ? (
-            <div className="flex min-h-[200px] items-center justify-center">
+            <div className="flex min-h-50 items-center justify-center">
               <Loader2 className="h-8 w-8 animate-spin text-[#ec4899]" />
             </div>
           ) : filteredBookings.length === 0 ? (
-            <div className="flex min-h-[200px] flex-col items-center justify-center rounded-xl border border-dashed border-fuchsia-500/25 p-8 text-center">
+            <div className="flex min-h-50 flex-col items-center justify-center rounded-xl border border-dashed border-fuchsia-500/25 p-8 text-center">
               <Ticket className="h-10 w-10 text-slate-500" />
               <p className="mt-3 text-base font-bold text-slate-300">No bookings match your filter</p>
               <p className="mt-1 text-xs text-slate-500">
@@ -372,9 +375,19 @@ export default function UserDashboard({ user, onLogout }) {
                 return (
                   <article
                     key={booking._id}
-                    className="flex flex-col justify-between gap-4 rounded-xl border border-fuchsia-500/15 bg-[#0c0618]/80 p-4 transition hover:border-[#d91b8f]/40 sm:flex-row sm:items-center"
+                    className={`relative flex flex-col justify-between gap-4 overflow-hidden rounded-xl border p-4 transition sm:flex-row sm:items-center ${
+                      eventStarted
+                        ? 'border-slate-700/50 bg-slate-900/60 opacity-75 grayscale'
+                        : 'border-fuchsia-500/15 bg-[#0c0618]/80 hover:border-[#d91b8f]/40'
+                    }`}
                   >
-                    <div className="flex items-start gap-4">
+                    {eventStarted && (
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 z-10 bg-slate-800/35"
+                      />
+                    )}
+                    <div className="relative z-20 flex items-start gap-4">
                       <img
                         src={media.image}
                         alt={ev?.name || 'Event'}
@@ -396,6 +409,11 @@ export default function UserDashboard({ user, onLogout }) {
                             <span className="inline-flex items-center gap-1 rounded-full bg-rose-500/15 px-2.5 py-0.5 text-xs font-bold text-rose-300 ring-1 ring-rose-500/30">
                               <Ban className="h-3 w-3" />
                               Cancelled
+                            </span>
+                          )}
+                          {eventStarted && (
+                            <span className="inline-flex items-center rounded-full bg-slate-700/70 px-2.5 py-0.5 text-xs font-bold text-slate-200 ring-1 ring-slate-500/40">
+                              Completed
                             </span>
                           )}
                         </div>

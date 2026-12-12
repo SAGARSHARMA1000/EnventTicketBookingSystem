@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest';
 import request from 'supertest';
 import app from '../src/app.js';
+import jwt from 'jsonwebtoken';
 import User from '../src/models/User.js';
 import Event from '../src/models/Event.js';
 import { connectTestDB, clearTestDB, closeTestDB } from './testSetup.js';
@@ -24,13 +25,13 @@ describe('Events API (/api/events)', () => {
 
     await User.create({
       name: 'Admin User',
-      email: 'admin@example.com',
+      email: 'admin1@example.com',
       password: 'AdminPassword123!',
       role: 'admin',
     });
 
     const adminRes = await request(app).post('/api/auth/login').send({
-      email: 'admin@example.com',
+      email: 'admin1@example.com',
       password: 'AdminPassword123!',
     });
     adminToken = adminRes.body.token;
@@ -127,6 +128,7 @@ describe('Events API (/api/events)', () => {
       expect(res.status).toBe(409);
       expect(res.body.message).toMatch(/event code/i);
     });
+
   });
 
   describe('GET /api/events', () => {

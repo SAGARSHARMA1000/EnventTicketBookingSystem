@@ -207,7 +207,7 @@ export default function AdminEventModal({ event, onClose, onSave }) {
             <button
               type="submit"
               disabled={submitting}
-              className="flex w-1/2 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:from-indigo-500 hover:to-fuchsia-500 disabled:opacity-60"
+              className="flex w-1/2 items-center justify-center gap-2 rounded-xl bg-linear-to-r from-indigo-600 to-fuchsia-600 py-2.5 text-sm font-bold text-white shadow-lg shadow-indigo-600/25 transition hover:from-indigo-500 hover:to-fuchsia-500 disabled:opacity-60"
             >
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

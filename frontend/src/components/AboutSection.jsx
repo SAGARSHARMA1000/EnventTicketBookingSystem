@@ -24,7 +24,7 @@ export default function AboutSection({ onExplore }) {
         {/* Left: Framed Event Image over Magenta Vertical Accent */}
         <div className="relative flex justify-center lg:col-span-5">
           <div className="relative w-full max-w-sm">
-            <div className="absolute -bottom-4 -left-4 top-4 w-2/5 rounded-2xl bg-gradient-to-b from-[#d91b8f] to-purple-700 opacity-90" />
+            <div className="absolute -bottom-4 -left-4 top-4 w-2/5 rounded-2xl bg-linear-to-b from-[#d91b8f] to-purple-700 opacity-90" />
             <img
               src="https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80"
               alt="Live conference and event audience"
@@ -41,7 +41,7 @@ export default function AboutSection({ onExplore }) {
             <span className="text-[#ec4899]">Ticket Booking</span> Experience
           </h2>
 
-          <div className="h-px w-full bg-gradient-to-r from-[#d91b8f] via-purple-500/40 to-transparent" />
+          <div className="h-px w-full bg-linear-to-r from-[#d91b8f] via-purple-500/40 to-transparent" />
 
           <p className="text-sm font-semibold text-slate-200">
             Looking for Concerts, Conferences, Sports Finals, or Theatre Shows?

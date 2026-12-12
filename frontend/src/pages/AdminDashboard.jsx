@@ -5,9 +5,6 @@ import {
   LayoutDashboard,
   Plus,
   Calendar,
-  Users,
-  Tag,
-  DollarSign,IndianRupeeIcon,
   Edit3,
   Trash2,
   PlusCircle,
@@ -17,6 +14,10 @@ import {
   BookmarkCheck,
   Ticket,
 } from 'lucide-react';
+import calenderIcon from '../../assets/calenderIcon.png';
+import multipleUserIcon from '../../assets/multipleUserIcon.png';
+import categoriesIcon from '../../assets/categoriesIcon.png';
+import ticketIcon from '../../assets/ticketIcon.png';
 import { eventsApi } from '../api/client';
 import { formatCurrency, formatDateTime, getCategoryMedia } from '../utils/eventMedia';
 import DashboardShell from '../components/DashboardShell';
@@ -100,25 +101,25 @@ export default function AdminDashboard({ user, onLogout }) {
     {
       label: 'Upcoming Events',
       value: events.length,
-      icon: Calendar,
+      iconSrc: calenderIcon,
       badgeColor: 'bg-purple-500/20 text-purple-300',
     },
     {
       label: 'Available Seats',
       value: totalSeats,
-      icon: Users,
+      iconSrc: multipleUserIcon,
       badgeColor: 'bg-[#d91b8f]/20 text-pink-300',
     },
     {
       label: 'Categories',
       value: uniqueCategories,
-      icon: Tag,
+      iconSrc: categoriesIcon,
       badgeColor: 'bg-emerald-500/20 text-emerald-300',
     },
     {
       label: 'Avg Ticket Price',
       value: formatCurrency(avgPrice),
-      icon: IndianRupeeIcon,
+      iconSrc: ticketIcon,
       badgeColor: 'bg-sky-500/20 text-sky-300',
     },
   ];
@@ -155,7 +156,7 @@ export default function AdminDashboard({ user, onLogout }) {
           </div>
 
           {loading ? (
-            <div className="flex min-h-[180px] items-center justify-center">
+            <div className="flex min-h-45 items-center justify-center">
               <Loader2 className="h-7 w-7 animate-spin text-[#ec4899]" />
             </div>
           ) : filteredEvents.length === 0 ? (

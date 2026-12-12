@@ -34,7 +34,7 @@ const DEFAULT_MEDIA = {
 
 // export const HERO_VIDEO_URL =
 //   'https://assets.mixkit.co/videos/preview/mixkit-crowd-at-a-concert-with-lights-4429-large.mp4';
-export const HERO_VIDEO_URL ='assets\video1.mp4';
+export const HERO_VIDEO_URL = 'assets\video1.mp4';
 
 export const HERO_POSTER_URL =
   'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=1400&q=80';
@@ -66,8 +66,7 @@ export const HERO_CAROUSEL_ITEMS = [
   },
 ];
 
-export const AUTH_BG_VIDEO_URL =
-  'https://assets.mixkit.co/videos/preview/mixkit-stage-lights-at-a-rock-concert-4430-large.mp4';
+
 
 export function getCategoryMedia(category) {
   const key = String(category || '').toLowerCase().trim();

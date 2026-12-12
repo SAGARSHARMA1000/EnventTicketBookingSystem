@@ -3,6 +3,7 @@ import request from 'supertest';
 import app from '../src/app.js';
 import User from '../src/models/User.js';
 import { connectTestDB, clearTestDB, closeTestDB } from './testSetup.js';
+import jwt from 'jsonwebtoken';
 
 describe('Auth API (/api/auth)', () => {
   beforeAll(async () => {
@@ -119,5 +120,42 @@ describe('Auth API (/api/auth)', () => {
 
       expect(res.status).toBe(401);
     });
+  });
+});
+
+describe('Auth Middleware', () => {
+  it('rejects requests with invalid token', async () => {
+    const res = await request(app)
+      .post('/api/events')
+      .set('Authorization', 'Bearer invalidtoken')
+      .send({});
+
+    expect(res.status).toBe(401);
+  });
+
+  it('rejects requests with malformed bearer header', async () => {
+    const res = await request(app)
+      .post('/api/events')
+      .set('Authorization', 'invalidtoken')
+      .send({});
+
+    expect(res.status).toBe(401);
+  });
+
+ 
+
+  it('rejects expired token', async () => {
+    const token = jwt.sign(
+      { id: '123456789012345678901234' },
+      process.env.JWT_SECRET,
+      { expiresIn: '-1h' }
+    );
+
+    const res = await request(app)
+      .post('/api/events')
+      .set('Authorization', `Bearer ${token}`)
+      .send({});
+
+    expect(res.status).toBe(401);
   });
 });

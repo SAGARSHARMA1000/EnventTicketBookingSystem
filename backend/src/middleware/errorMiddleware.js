@@ -15,7 +15,7 @@ export function errorHandler(err, req, res, _next) {
   }
 
   // Mongoose validation error
-  if (err.name === 'ValidationError') {
+  else if (err.name === 'ValidationError') {
     statusCode = 400;
     message = Object.values(err.errors)
       .map((val) => val.message)
@@ -23,7 +23,7 @@ export function errorHandler(err, req, res, _next) {
   }
 
   // MongoDB duplicate key error
-  if (err.code === 11000) {
+  else if (err.code === 11000) {
     statusCode = 409;
     const field = Object.keys(err.keyPattern || {})[0] || 'field';
     if (field === 'eventCode') {
@@ -37,6 +37,5 @@ export function errorHandler(err, req, res, _next) {
 
   res.status(statusCode).json({
     message,
-    ...(process.env.NODE_ENV === 'development' && { stack: err.stack }),
   });
 }

@@ -83,7 +83,10 @@ export default function EventsPage({ isAuthenticated, isAdmin }) {
       <div className="animate-fade-in-up flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <h1 className="text-2xl font-extrabold uppercase tracking-wider text-white sm:text-3xl">
-            All Upcoming <span className="text-[#ec4899]">Events</span>
+            All Upcoming{' '}
+            <span className="ml-1 inline-block -skew-x-12 bg-[#ec4899] px-3.5 py-0.5 text-white shadow-lg shadow-[#ec4899]/35">
+              <span className="inline-block skew-x-12">Events</span>
+            </span>
           </h1>
           <p className="mt-1 text-sm text-slate-400">
             Browse live concerts, conferences, sports, and theatre shows.
@@ -213,11 +216,11 @@ export default function EventsPage({ isAuthenticated, isAdmin }) {
 
       {/* Events Grid */}
       {loading ? (
-        <div className="flex min-h-[220px] items-center justify-center">
+        <div className="flex min-h-55 items-center justify-center">
           <Loader2 className="h-8 w-8 animate-spin text-[#ec4899]" />
         </div>
       ) : events.length === 0 ? (
-        <div className="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-dashed border-fuchsia-500/25 bg-[#150c28]/50 p-8 text-center">
+        <div className="flex min-h-60 flex-col items-center justify-center rounded-2xl border border-dashed border-fuchsia-500/25 bg-[#150c28]/50 p-8 text-center">
           <CalendarX2 className="h-12 w-12 text-slate-500" />
           <h2 className="mt-3 text-lg font-bold text-slate-300">No upcoming events found</h2>
           <p className="mt-1 text-sm text-slate-500">

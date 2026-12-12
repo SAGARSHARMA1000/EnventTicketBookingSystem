@@ -79,7 +79,7 @@ export default function AuthPage({ initialMode = 'login', onAuthSuccess }) {
             <img
               src={bg3}
               alt="EventPass Platform Illustration"
-              className="animate-float-slow relative z-10 h-120 w-full object-contain drop-shadow-[0_18px_40px_rgba(217,27,143,0.35)] [mask-image:radial-gradient(ellipse_at_center,black_65%,transparent_98%)] xl:h-[500px]"
+              className="animate-float-slow relative z-10 h-120 w-full object-contain drop-shadow-[0_18px_40px_rgba(217,27,143,0.35)] mask-[radial-gradient(ellipse_at_center,black_65%,transparent_98%)] xl:h-125"
             />
           </div>
 
@@ -97,16 +97,16 @@ export default function AuthPage({ initialMode = 'login', onAuthSuccess }) {
 
         {/* Right Frosted Glass Auth Card */}
         <div className="animate-fade-in-up mx-auto w-full max-w-md lg:col-span-6">
-          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#23123c]/85 via-[#180d2c]/90 to-[#110820]/95 p-6 shadow-2xl backdrop-blur-2xl sm:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-linear-to-b from-[#23123c]/85 via-[#180d2c]/90 to-[#110820]/95 p-6 shadow-2xl backdrop-blur-2xl sm:p-10">
             {/* Top-Right Corner Grid Pattern */}
             <div
               aria-hidden="true"
-              className="corner-grid-pattern pointer-events-none absolute -right-4 -top-4 h-44 w-44 opacity-60 [mask-image:radial-gradient(circle_at_top_right,black_20%,transparent_72%)]"
+              className="corner-grid-pattern pointer-events-none absolute -right-4 -top-4 h-44 w-44 opacity-60 mask-[radial-gradient(circle_at_top_right,black_20%,transparent_72%)]"
             />
             {/* Bottom-Left Corner Grid Pattern */}
             <div
               aria-hidden="true"
-              className="corner-grid-pattern pointer-events-none absolute -bottom-4 -left-4 h-44 w-44 opacity-60 [mask-image:radial-gradient(circle_at_bottom_left,black_20%,transparent_72%)]"
+              className="corner-grid-pattern pointer-events-none absolute -bottom-4 -left-4 h-44 w-44 opacity-60 mask-[radial-gradient(circle_at_bottom_left,black_20%,transparent_72%)]"
             />
 
             <div className="relative z-10">
@@ -127,7 +127,7 @@ export default function AuthPage({ initialMode = 'login', onAuthSuccess }) {
                     Create Account
                   </h2>
                   <p className="mt-1.5 text-xs text-slate-400 sm:text-sm">
-                    Join EventPass to book live events effortlessly
+                    Join EventLy to book live events effortlessly
                   </p>
                 </div>
 
@@ -206,7 +206,7 @@ export default function AuthPage({ initialMode = 'login', onAuthSuccess }) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ec1c97] to-[#b817d4] py-3 text-sm font-bold text-white shadow-[0_8px_28px_rgba(236,28,151,0.45)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#ec1c97] to-[#b817d4] py-3 text-sm font-bold text-white shadow-[0_8px_28px_rgba(236,28,151,0.45)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
                   >
                     {submitting ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -226,7 +226,7 @@ export default function AuthPage({ initialMode = 'login', onAuthSuccess }) {
                     }}
                     className="font-bold text-[#ec4899] transition hover:text-pink-300"
                   >
-                    Sign In
+                    Login
                   </button>
                 </p>
               </div>

@@ -22,10 +22,10 @@ export default function EventCard({
   return (
     <article
       style={{ animationDelay: `${Math.min(index * 60, 360)}ms` }}
-      className="event-card animate-fade-in-up group flex flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/80 shadow-xl backdrop-blur-sm hover:border-indigo-500/50"
+      className="event-card animate-fade-in-up group flex flex-col overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/80 shadow-xl backdrop-blur-sm hover:border-fuchsia-500/50"
     >
       {/* Image Header */}
-      <div className={`relative h-44 w-full overflow-hidden bg-gradient-to-br ${media.gradient}`}>
+      <div className={`relative h-44 w-full overflow-hidden bg-linear-to-br ${media.gradient}`}>
         {!imgError && (
           <img
             src={media.image}
@@ -35,7 +35,7 @@ export default function EventCard({
             loading="lazy"
           />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-slate-950 via-slate-950/30 to-transparent" />
 
         <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
           <span
@@ -95,7 +95,7 @@ export default function EventCard({
             className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
               isDisabled
                 ? 'cursor-not-allowed border border-slate-800 bg-slate-800/60 text-slate-500'
-                : 'bg-gradient-to-r from-indigo-600 to-fuchsia-600 text-white shadow-lg shadow-indigo-600/25 hover:from-indigo-500 hover:to-fuchsia-500 active:scale-[0.98]'
+                : 'bg-linear-to-r from-indigo-600 to-fuchsia-600 text-white shadow-lg shadow-indigo-600/25 hover:from-indigo-500 hover:to-fuchsia-500 active:scale-[0.98]'
             }`}
           >
             <Ticket className="h-4 w-4" />

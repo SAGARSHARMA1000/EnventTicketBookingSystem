@@ -20,7 +20,7 @@ export default function LoginForm({ onSubmit, submitting, error, onSwitchToRegis
           Welcome Back
         </h2>
         <p className="mt-1.5 text-xs text-slate-400 sm:text-sm">
-          Log in to your EventPass account
+          Log in to your EventLy account
         </p>
       </div>
 
@@ -92,7 +92,7 @@ export default function LoginForm({ onSubmit, submitting, error, onSwitchToRegis
         <button
           type="submit"
           disabled={submitting}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ec1c97] to-[#b817d4] py-3 text-sm font-bold text-white shadow-[0_8px_28px_rgba(236,28,151,0.45)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-[#ec1c97] to-[#b817d4] py-3 text-sm font-bold text-white shadow-[0_8px_28px_rgba(236,28,151,0.45)] transition hover:brightness-110 active:scale-[0.99] disabled:opacity-60"
         >
           {submitting ? <Loader2 className="h-4 w-4 animate-spin" /> : 'Login'}
         </button>

@@ -81,7 +81,7 @@ export default function DashboardShell({
                     }}
                     className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                       active
-                        ? 'bg-gradient-to-r from-[#d91b8f] to-purple-600 text-white shadow-lg shadow-[#d91b8f]/30'
+                        ? 'bg-linear-to-r from-[#d91b8f] to-purple-600 text-white shadow-lg shadow-[#d91b8f]/30'
                         : 'text-slate-300 hover:bg-fuchsia-500/10 hover:text-white'
                     }`}
                   >
@@ -97,7 +97,7 @@ export default function DashboardShell({
                   onClick={() => setSidebarOpen(false)}
                   className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-semibold transition ${
                     active
-                      ? 'bg-gradient-to-r from-[#d91b8f] to-purple-600 text-white shadow-lg shadow-[#d91b8f]/30'
+                      ? 'bg-linear-to-r from-[#d91b8f] to-purple-600 text-white shadow-lg shadow-[#d91b8f]/30'
                       : 'text-slate-300 hover:bg-fuchsia-500/10 hover:text-white'
                   }`}
                 >
@@ -164,12 +164,12 @@ export default function DashboardShell({
                 alt="Event crowd"
                 className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-35"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#120724] via-[#120724]/85 to-[#d91b8f]/25" />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-r from-[#120724] via-[#120724]/85 to-[#d91b8f]/25" />
 
               <div className="relative z-10 max-w-xl space-y-3">
                 <h1 className="text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-4xl">
                   {banner.title}{' '}
-                  <span className="bg-gradient-to-r from-[#ec4899] to-fuchsia-400 bg-clip-text text-transparent">
+                  <span className="bg-linear-to-r from-[#ec4899] to-fuchsia-400 bg-clip-text text-transparent">
                     {banner.highlight}
                   </span>
                 </h1>
@@ -191,7 +191,7 @@ export default function DashboardShell({
           {/* Stats Row */}
           {stats.length > 0 && (
             <section className="animate-fade-in-up grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {stats.map(({ label, value, icon: Icon, badgeColor }) => (
+              {stats.map(({ label, value, icon: Icon, iconSrc, badgeColor }) => (
                 <div
                   key={label}
                   className="flex items-center gap-4 rounded-2xl border border-fuchsia-500/20 bg-[#150c28]/90 p-4 shadow-lg"
@@ -201,7 +201,11 @@ export default function DashboardShell({
                       badgeColor || 'bg-[#d91b8f]/20 text-[#ec4899]'
                     }`}
                   >
-                    <Icon className="h-5 w-5" />
+                    {iconSrc ? (
+                      <img src={iconSrc} alt="" aria-hidden="true" className="h-10 w-10 object-contain" />
+                    ) : Icon ? (
+                      <Icon className="h-5 w-5" />
+                    ) : null}
                   </div>
                   <div className="min-w-0">
                     <p className="truncate text-xs font-medium text-slate-400">{label}</p>

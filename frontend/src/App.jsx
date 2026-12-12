@@ -12,7 +12,6 @@ import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminEventBookingsPage from './pages/AdminEventBookingsPage';
-import MyBookingsPage from './pages/MyBookingsPage';
 
 function MainLayout({ user, isAdmin, onLogout }) {
   return (
@@ -134,7 +133,6 @@ export default function App() {
             }
           />
           <Route element={<ProtectedRoute isAuthenticated={isAuthenticated} />}>
-            <Route path="/bookings" element={<MyBookingsPage />} />
             <Route
               path="/dashboard"
               element={<DashboardPage user={user} isAdmin={isAdmin} onLogout={handleLogout} />}
