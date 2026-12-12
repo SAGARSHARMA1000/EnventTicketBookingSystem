@@ -133,6 +133,16 @@ describe('Bookings API (/api/events/:id/book, /api/bookings)', () => {
       expect(res.status).toBe(400);
       expect(res.body.message).toMatch(/past|started/i);
     });
+
+    it('forbids admin from booking tickets (403)', async () => {
+      const res = await request(app)
+        .post(`/api/events/${upcomingEvent._id}/book`)
+        .set('Authorization', `Bearer ${adminToken}`)
+        .send({ tickets: 1 });
+
+      expect(res.status).toBe(403);
+      expect(res.body.message).toMatch(/admin/i);
+    });
   });
 
   describe('POST /api/events/:id/add-seats (Admin)', () => {
@@ -222,6 +232,35 @@ describe('Bookings API (/api/events/:id/book, /api/bookings)', () => {
 
       expect(res.status).toBe(400);
       expect(res.body.message).toMatch(/started|past/i);
+    });
+  });
+
+  describe('GET /api/events/:id/bookings (Admin)', () => {
+    it('returns all booking records for a particular event with user, event, tickets, totalPrice, bookedAt, and status', async () => {
+      await request(app)
+        .post(`/api/events/${upcomingEvent._id}/book`)
+        .set('Authorization', `Bearer ${user1Token}`)
+        .send({ tickets: 2 });
+
+      const forbidden = await request(app)
+        .get(`/api/events/${upcomingEvent._id}/bookings`)
+        .set('Authorization', `Bearer ${user1Token}`);
+      expect(forbidden.status).toBe(403);
+
+      const res = await request(app)
+        .get(`/api/events/${upcomingEvent._id}/bookings`)
+        .set('Authorization', `Bearer ${adminToken}`);
+
+      expect(res.status).toBe(200);
+      expect(res.body.bookings).toHaveLength(1);
+      expect(res.body.bookings[0]).toMatchObject({
+        tickets: 2,
+        totalPrice: 150,
+        status: 'confirmed',
+      });
+      expect(res.body.bookings[0].user.email).toBe('user1@example.com');
+      expect(res.body.bookings[0].event.eventCode).toBe('BK-101');
+      expect(res.body.bookings[0].bookedAt).toBeDefined();
     });
   });
 });

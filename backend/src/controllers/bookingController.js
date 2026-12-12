@@ -8,6 +8,10 @@ import { AppError } from '../utils/AppError.js';
  */
 export async function bookEvent(req, res, next) {
   try {
+    if (req.user.role === 'admin') {
+      return next(new AppError('Admin accounts cannot book tickets.', 403));
+    }
+
     const { id } = req.params;
     const { tickets } = req.body;
 
@@ -92,6 +96,28 @@ export async function getMyBookings(req, res, next) {
       .sort({ bookedAt: -1 });
 
     res.status(200).json({ bookings });
+  } catch (err) {
+    next(err);
+  }
+}
+
+/**
+ * GET /api/events/:id/bookings (Admin only)
+ * Returns all booking records for a particular event.
+ */
+export async function getEventBookings(req, res, next) {
+  try {
+    const event = await Event.findById(req.params.id);
+    if (!event) {
+      return next(new AppError('Event not found.', 404));
+    }
+
+    const bookings = await Booking.find({ event: event._id })
+      .populate('user', 'name email')
+      .populate('event', 'eventCode name venue dateTime ticketPrice')
+      .sort({ bookedAt: -1 });
+
+    res.status(200).json({ event, bookings });
   } catch (err) {
     next(err);
   }

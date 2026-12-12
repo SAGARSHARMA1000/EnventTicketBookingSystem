@@ -48,9 +48,15 @@ describe('Events API (/api/events)', () => {
   });
 
   describe('Authentication & Authorization', () => {
-    it('rejects unauthenticated access to GET /api/events with 401', async () => {
-      const res = await request(app).get('/api/events');
-      expect(res.status).toBe(401);
+    it('allows public access to GET /api/events and rejects unauthenticated POST /api/events with 401', async () => {
+      const getRes = await request(app).get('/api/events');
+      expect(getRes.status).toBe(200);
+
+      const postRes = await request(app).post('/api/events').send({
+        eventCode: 'EVT-001',
+        name: 'Rock Concert',
+      });
+      expect(postRes.status).toBe(401);
     });
 
     it('forbids regular users from creating events (403)', async () => {
