@@ -157,11 +157,11 @@ The frontend runs at `http://localhost:5173`.
 
 > Add your captured screenshots to `screenshots/` and verify the filenames below:
 
-- **Landing Page (Hero 3D Carousel & About Section):** `![Landing Page](screenshots/landing-page.png)`
-- **Login Page (Frosted Glass Card & Demo Buttons):** `![Login Page](screenshots/login-page.png)`
-- **Events Page (Search & Filters):** `![Events Page](screenshots/events-page.png)`
-- **User Dashboard & Inline My Bookings:** `![User Dashboard](screenshots/user-dashboard.png)`
-- **Admin Dashboard & Event Booking Records:** `![Admin Dashboard](screenshots/admin-dashboard.png)`
+- **Landing Page (Hero 3D Carousel & About Section):** `![Landing Page](./screenshots/landing-page.png)`
+- **Login Page (Frosted Glass Card & Demo Buttons):** `![Login Page](./screenshots/login-page.png)`
+- **Events Page (Search & Filters):** `![Events Page](./screenshots/events-page.png)`
+- **User Dashboard & Inline My Bookings:** `![User Dashboard](./screenshots/user-dashboard.png)`
+- **Admin Dashboard & Event Booking Records:** `![Admin Dashboard](./screenshots/admin-dashboard.png)`
 
 ---
 
