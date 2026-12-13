@@ -28,7 +28,7 @@ export default function FooterSection({ onExplore, isAuthenticated = true }) {
             src={blob3}
             alt=""
             aria-hidden="true"
-            className="animate-blob-3d h-80 w-80 select-none object-contain opacity-85 drop-shadow-[0_0_45px_rgba(217,27,143,0.5)] sm:h-[420px] sm:w-[420px]"
+            className="animate-blob-3d h-80 w-80 select-none object-contain opacity-85 drop-shadow-[0_0_45px_rgba(217,27,143,0.5)] sm:h-105 sm:w-105"
           />
         </div>
 

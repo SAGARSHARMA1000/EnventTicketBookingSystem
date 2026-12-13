@@ -178,7 +178,7 @@ export default function DashboardShell({
                   <button
                     type="button"
                     onClick={banner.onCtaClick}
-                    className="mt-2 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#d91b8f] to-fuchsia-600 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-[#d91b8f]/35 transition hover:from-[#ec4899] hover:to-fuchsia-500"
+                    className="mt-2 inline-flex items-center gap-2 rounded-full bg-linear-to-r from-[#d91b8f] to-fuchsia-600 px-5 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg shadow-[#d91b8f]/35 transition hover:from-[#ec4899] hover:to-fuchsia-500"
                   >
                     {banner.ctaLabel}
                     <ArrowRight className="h-4 w-4" />

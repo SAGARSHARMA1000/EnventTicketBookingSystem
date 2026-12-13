@@ -6,6 +6,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import { authApi } from './api/client';
 import { clearAuthSession, getStoredUser, getToken, saveAuthSession } from './utils/auth';
 import Navbar from './components/Navbar';
+import MagneticCursor from './components/MagneticCursor';
 import LandingPage from './pages/LandingPage';
 import EventsPage from './pages/EventsPage';
 import AuthPage from './pages/AuthPage';
@@ -92,6 +93,7 @@ export default function App() {
 
   return (
     <BrowserRouter>
+      <MagneticCursor />
       <ToastContainer
         position="bottom-right"
         autoClose={3500}

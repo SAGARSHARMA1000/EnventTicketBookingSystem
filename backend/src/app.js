@@ -40,6 +40,12 @@ app.use('/api/auth', authRoutes);
 app.use('/api/events', eventRoutes);
 app.use('/api/bookings', bookingRoutes);
 
+app.get("/", (req, res) => {
+  return res.json({
+    success: true,
+    message: "Welcome To EventLy",
+  });
+});
 app.use(notFound);
 app.use(errorHandler);
 

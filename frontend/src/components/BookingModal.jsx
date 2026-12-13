@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { X, Ticket, Minus, Plus, Loader2 } from 'lucide-react';
+import { X, Minus, Plus, Loader2 } from 'lucide-react';
 import { formatCurrency, formatDateTime } from '../utils/eventMedia';
+import ticketIcon from '../../assets/ticketIcon.png';
 
 export default function BookingModal({ event, onClose, onConfirm }) {
   const [tickets, setTickets] = useState(1);
@@ -118,7 +119,7 @@ export default function BookingModal({ event, onClose, onConfirm }) {
               {submitting ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
               ) : (
-                <Ticket className="h-4 w-4" />
+                 <img src={ticketIcon} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
               )}
               Confirm Booking
             </button>

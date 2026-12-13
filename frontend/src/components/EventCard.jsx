@@ -1,6 +1,10 @@
 import { useState } from 'react';
-import { Calendar, MapPin, Users, Ticket, Edit3, Trash2, PlusCircle } from 'lucide-react';
+import { Calendar, MapPin, Users, Edit3, Trash2, PlusCircle } from 'lucide-react';
 import { getCategoryMedia, formatCurrency, formatDateTime } from '../utils/eventMedia';
+import ticketIcon from '../../assets/ticketIcon.png';
+import locationIcon from '../../assets/locationIcon.png';
+import usersIcon from '../../assets/usersIcon.png';
+import calenderIcon from '../../assets/calenderIcon.png';
 
 export default function EventCard({
   event,
@@ -62,7 +66,8 @@ export default function EventCard({
             </span>
           ) : (
             <span className="flex items-center gap-1 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/40 backdrop-blur-md">
-              <Users className="h-3 w-3" />
+              {/* <Users className="h-3 w-3" /> */}
+               <img src={usersIcon} alt="" aria-hidden="true" className="h-3 w-3 object-contain" />
               {event.seatsAvailable} left
             </span>
           )}
@@ -77,11 +82,13 @@ export default function EventCard({
           </h3>
           <div className="mt-2.5 space-y-1.5 text-xs text-slate-400 sm:text-sm">
             <p className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 shrink-0 text-indigo-400" />
+              {/* <MapPin className="h-4 w-4 shrink-0 text-indigo-400" /> */}
+               <img src={locationIcon} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
               <span className="line-clamp-1">{event.venue}</span>
             </p>
             <p className="flex items-center gap-2">
-              <Calendar className="h-4 w-4 shrink-0 text-indigo-400" />
+              {/* <Calendar className="h-4 w-4 shrink-0 text-indigo-400" /> */}
+               <img src={calenderIcon} alt="" aria-hidden="true" className="h-4 w-4 object-contain" />
               <span>{formatDateTime(event.dateTime)}</span>
             </p>
           </div>
@@ -92,13 +99,12 @@ export default function EventCard({
             type="button"
             disabled={isDisabled}
             onClick={() => onBook(event)}
-            className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
-              isDisabled
+            className={`flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${isDisabled
                 ? 'cursor-not-allowed border border-slate-800 bg-slate-800/60 text-slate-500'
                 : 'bg-linear-to-r from-indigo-600 to-fuchsia-600 text-white shadow-lg shadow-indigo-600/25 hover:from-indigo-500 hover:to-fuchsia-500 active:scale-[0.98]'
-            }`}
+              }`}
           >
-            <Ticket className="h-4 w-4" />
+            <img src={ticketIcon} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
             {disableBooking
               ? 'Admin Cannot Book'
               : isSoldOut

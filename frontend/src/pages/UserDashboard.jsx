@@ -325,7 +325,7 @@ export default function UserDashboard({ user, onLogout }) {
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div>
               <h2 className="flex items-center gap-2 text-lg font-extrabold text-white sm:text-xl">
-                <BookmarkCheck className="h-5 w-5 text-[#ec4899]" />
+                 <img src={myBookingsIcon} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
                 My Bookings
               </h2>
               <p className="mt-0.5 text-xs text-slate-400">
